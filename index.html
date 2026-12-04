@@ -135,7 +135,7 @@ section{padding:68px 0}
 .ck b{color:var(--navy);font-weight:normal;font-family:"Jua",sans-serif}
 .ck a{color:var(--orange-d)}
 
-/* 스티비 폼 — 스티비 CSS 를 쓰지 않으므로 여기서 전부 입힌다 */
+/* 체험본 신청 폼 — class 이름은 스티비 것을 물려받았다 (2026-12-04 에 스티비는 걷어냈다) */
 .stb_form{margin:0}
 .stb_form_set{border:0;margin:0 0 14px;padding:0}
 .stb_form_set_label{display:block;font-size:14.5px;color:var(--navy);margin-bottom:6px;
@@ -403,34 +403,18 @@ footer a:hover{text-decoration:underline}
       <p class="sub">위에서 보신 <b>월요일 한 장을 포함해 14쪽 전체</b>를
         인쇄용 PDF로 바로 받아 가세요. 결제 정보는 받지 않습니다.</p>
 
-      <!-- ▼ 스티비 구독 폼 — 마크업과 id 는 스티비 것을 그대로 쓰고 스타일만 우리 것으로 입힌다.
-           스티비 CSS(stb_subscribe_form_style.css)는 일부러 불러오지 않는다. -->
+      <!-- ▼ 체험본 신청 폼.
+           **2026-12-04 에 스티비를 걷어냈다.** 보내는 곳은 구글 시트(Apps Script 웹앱)이고
+           제출·검증·이동은 이 파일 아래쪽 스크립트의 '체험본 신청' 블록이 직접 한다.
+           class·id 는 스티비 것을 그대로 둔다 — 이 파일의 CSS 가 그 이름에 걸려 있다. -->
       <div id="stb_subscribe">
-        <form action="https://stibee.com/api/v1.0/lists/KMif8O96v79dIbfF4EfE0eNBpon85w==/public/subscribers"
-              method="POST" target="_blank" accept-charset="utf-8"
-              class="stb_form" name="stb_subscribe_form" id="stb_subscribe_form" data-lang="" novalidate>
+        <form class="stb_form" name="stb_subscribe_form" id="stb_subscribe_form" novalidate>
 
           <fieldset class="stb_form_set">
             <label for="stb_email" class="stb_form_set_label">이메일 주소<span class="stb_asterisk">*</span></label>
             <input type="text" class="stb_form_set_input" id="stb_email" name="email"
                    required="required" placeholder="parent@example.com" autocomplete="email" inputmode="email">
             <div class="stb_form_msg_error" id="stb_email_error"></div>
-          </fieldset>
-
-          <fieldset class="stb_form_set">
-            <label for="stb_grade" class="stb_form_set_label">아이 학년</label>
-            <p class="fieldhint">아이가 여럿이면 <b>주로 보여 주실 아이</b>를 골라 주세요.
-              학년에 맞춰 난이도를 다듬는 데에만 씁니다.</p>
-            <select class="stb_form_set_select" id="stb_grade" name="grade">
-              <option value="">선택</option>
-              <option>7세</option>
-              <option>초1</option>
-              <option>초2</option>
-              <option>초3</option>
-              <option>초4</option>
-              <option>그 외</option>
-            </select>
-            <div class="stb_form_msg_error" id="stb_grade_error"></div>
           </fieldset>
 
           <div class="stb_form_policy">
@@ -444,8 +428,9 @@ footer a:hover{text-decoration:underline}
             <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_policy_modal">
               <div class="stb_form_modal_body">
                 <h1 class="stb_form_modal_title">개인정보 수집 및 이용</h1>
-                <div class="stb_form_modal_text">이메일 주소와 아이 학년을 자료 발송과 학년별 안내에 이용합니다.
-                  수집한 정보는 다른 목적으로 이용하지 않으며, 구독을 해지하시면 즉시 파기합니다.</div>
+                <div class="stb_form_modal_text">이메일 주소를 자료 발송에만 이용합니다.
+                  받는 것은 이메일 주소 하나뿐이고, 아이에 관한 정보는 받지 않습니다.
+                  다른 목적으로 이용하지 않으며, 그만 받겠다고 알려 주시면 즉시 파기합니다.</div>
                 <div class="stb_form_modal_btn">
                   <button id="stb_policy_modal_close" class="stb_form_modal_close_btn"
                           data-modal="stb_form_policy_modal" type="button">닫기</button>
@@ -468,7 +453,7 @@ footer a:hover{text-decoration:underline}
                 <h1 class="stb_form_modal_title">광고성 정보 수신</h1>
                 <div class="stb_form_modal_text">매월 첫번째 금요일에 새로운 자료를, 매월 25일에
                   구독 상품 · 계정 소식을 알려드려요.
-                  메일 아래쪽에서 언제든 수신을 거부하실 수 있습니다.</div>
+                  그만 받고 싶으시면 그 메일에 답장만 주시면 바로 지워 드립니다.</div>
                 <div class="stb_form_modal_btn">
                   <button id="stb_form_ad_modal_close" class="stb_form_modal_close_btn"
                           data-modal="stb_form_ad_agreemnet_modal" type="button">닫기</button>
@@ -486,11 +471,11 @@ footer a:hover{text-decoration:underline}
           </fieldset>
         </form>
       </div>
-      <p class="fine">스팸은 보내지 않습니다. 한 번의 클릭으로 언제든 해지할 수 있어요.</p>
+      <p class="fine">스팸은 보내지 않습니다. 그만 받고 싶으시면 메일에 답장만 주시면 바로 지워 드려요.</p>
       <p class="fine" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
         이미 보신 적 있다면 <a href="./buy/" style="color:var(--orange-d)"><b>바로 구독하기</b></a> —
         매달 한 번, 그 달 전체를 받습니다.</p>
-      <!-- ▲ 스티비 구독 폼 -->
+      <!-- ▲ 체험본 신청 폼 -->
     </div>
   </div>
 </section>
@@ -574,9 +559,7 @@ footer a:hover{text-decoration:underline}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
 })();
 
-/* 제출이 성공하면 곧바로 받는 페이지로 보낸다.
-   스티비의 '구독 확인 이메일' 을 꺼 둔 상태를 전제로 한다. 다시 켜면 이 이동을 빼야 한다. */
-/* 필수 동의를 안 한 채 버튼을 누르면 스티비 스크립트가 막기만 하고 아무 말도 하지 않는다.
+/* 필수 동의를 안 한 채 버튼을 누르면 아무 일도 안 일어난다.
    누른 사람은 "고장났나" 하고 나가 버린다. 그래서 안내를 직접 붙인다. (2026-11-20) */
 (function(){
   var btn = document.getElementById('stb_form_submit_button');
@@ -601,52 +584,79 @@ footer a:hover{text-decoration:underline}
   pol.addEventListener('change', function(){ if (pol.checked) clear(); });
 })();
 
+/* 체험본 신청 — 구글 시트(Apps Script 웹앱)에 적고 받는 페이지로 넘긴다.
+   **2026-12-04 에 스티비를 걷어내고 이 블록으로 바꿨다.**
+   스티비는 구독 확인 메일이 꺼져 있어 '명단 보관소' 역할만 하고 있었다. 그 자리를
+   `운영/시트/구독자-기록.gs` 가 그대로 받는다. 받는 사람이 겪는 흐름은 바뀌지 않는다.
+
+   예전과 달라진 점 하나 — **이미 신청한 주소도 그냥 통과시킨다.**
+   스티비는 중복을 거부해서 「다시 받기」 안내를 따로 붙여야 했는데, 지금은 스크립트가
+   줄만 더 만들지 않고 조용히 넘기므로 자료는 그대로 받는다. */
 (function(){
-  var box = document.getElementById('stb_form_result');
-  if(!box) return;
+  /* ── Apps Script 웹앱 주소 ───────────────────────────────────
+     `운영/시트/구독자-기록.gs` 를 배포하고 받은 `/exec` 주소를 여기에 넣는다.
+     비어 있으면 버튼이 잠긴다 — **빈 채로 올리면 체험본 신청이 죽는다.** */
+  var HOOK = '';
 
-  /* 다음 '첫번째 금요일' 을 계산한다. 자료가 올라가는 날이다.
-     날짜를 글로 박아 두면 그 달이 지나는 순간 거짓말이 되므로 매번 계산한다. */
-  function firstFriday(y, m){
-    var d = new Date(y, m, 1);
-    while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
-    return d;
+  var form = document.getElementById('stb_subscribe_form');
+  var btn  = document.getElementById('stb_form_submit_button');
+  var box  = document.getElementById('stb_form_result');
+  var em   = document.getElementById('stb_email');
+  var pol  = document.getElementById('stb_policy');
+  var ad   = document.getElementById('stb_ad_agreement');
+  var eerr = document.getElementById('stb_email_error');
+  if(!form || !btn || !em || !pol) return;
+
+  if(!HOOK){
+    btn.disabled = true;
+    btn.textContent = '잠시 준비 중입니다';
+    return;
   }
-  function nextDrop(){
-    var now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var f = firstFriday(t.getFullYear(), t.getMonth());
-    if (f < t) f = firstFriday(t.getFullYear(), t.getMonth() + 1);
-    return (f.getMonth() + 1) + '월 ' + f.getDate() + '일(금)';
-  }
 
-  var gone = false;
-  new MutationObserver(function(){
-    if (gone) return;
-    var txt = box.textContent || '';
+  var sent = false;
 
-    if (box.className.indexOf('success') >= 0) {
-      gone = true;
-      box.innerHTML = '신청됐어요. 받는 곳으로 이동할게요…';
-      setTimeout(function(){ location.href = './thanks/'; }, 900);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sent) return;
+
+    var v = em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      if(eerr) eerr.textContent = '이메일 주소를 확인해 주세요.';
+      em.focus();
       return;
     }
+    if(eerr) eerr.textContent = '';
+    if(!pol.checked) return;   /* 필수 동의 안내는 위 블록이 띄운다 */
 
-    /* 이미 등록된 주소 — 스티비는 거부만 하고 끝낸다.
-       그대로 두면 이미 신청한 사람이 자료를 다시 받을 길이 없다. */
-    if (/이미/.test(txt) && !box.querySelector('[data-dupmsg]')) {
-      box.innerHTML =
-        '<div data-dupmsg style="text-align:left;line-height:1.7">' +
-        '<b>이미 신청하신 메일 주소네요.</b><br>' +
-        '아래에서 1주일치를 다시 받으실 수 있습니다.<br>' +
-        '<a href="./thanks/?again=1" style="display:inline-block;margin:10px 0 6px;' +
-        'background:var(--orange);color:#fff;text-decoration:none;font-weight:700;' +
-        'padding:10px 18px;border-radius:999px">체험본 다시 받기</a><br>' +
-        '<span style="color:var(--mute);font-size:13px">새 자료는 매월 첫번째 금요일에 올라갑니다. ' +
-        '다음은 ' + nextDrop() + '이에요.<br>' +
-        '등록하실 때 <b>광고성 정보 수신</b>에 동의하셨다면 그날 메일로도 알려 드립니다.' +
-        '</span></div>';
+    sent = true;
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+    if(box){
+      box.className = 'stb_form_result';
+      box.textContent = '신청됐어요. 받는 곳으로 이동할게요…';
     }
-  }).observe(box, {attributes:true, childList:true, subtree:true});
+
+    var body = new URLSearchParams();
+    body.set('email', v);
+    body.set('ad', (ad && ad.checked) ? '1' : '0');
+    body.set('src', '랜딩');
+
+    function go(){ location.href = './thanks/'; }
+
+    /* sendBeacon 을 먼저 쓴다 — **페이지를 떠나도 요청이 살아남게** 설계된 것이다.
+       urlencoded 로 나가므로 Apps Script 의 e.parameter 가 그대로 읽는다. */
+    var beaconed = false;
+    try { beaconed = !!(navigator.sendBeacon && navigator.sendBeacon(HOOK, body)); }
+    catch(err){ beaconed = false; }
+    if(beaconed){ setTimeout(go, 400); return; }
+
+    /* 없거나 거부하면 fetch. 응답은 못 읽으므로(no-cors) 떠난 것만 보고 넘어간다.
+       느린 회선에서 멈춰 보이지 않게 2.5초면 그냥 이동한다. */
+    var moved = false;
+    var once = function(){ if(!moved){ moved = true; go(); } };
+    setTimeout(once, 2500);
+    fetch(HOOK, { method:'POST', mode:'no-cors', body: body }).then(once, once);
+  });
 })();
 
 /* 이메일 도메인 오타 알려주기 — 확인 메일을 없앤 만큼 오타가 그대로 죽은 주소가 된다 */
@@ -692,6 +702,5 @@ footer a:hover{text-decoration:underline}
 })();
 
 </script>
-<script src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
 </body>
 </html>
