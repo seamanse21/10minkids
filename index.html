@@ -59,6 +59,15 @@ section{padding:68px 0}
   .kakaobtn .lbl{display:none}      /* 좁으면 말풍선만 남긴다 */
 }
 
+/* 1월분 무료 이벤트 띠 — 기간(12/9~12/16)에만 보인다 */
+.evban{display:block;max-width:520px;margin:0 auto 30px;padding:18px 20px;background:var(--navy);color:#fff;
+  border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;line-height:1.55}
+.evban[hidden]{display:none}
+.evban span{display:block;font-size:14.5px;color:#d8dfec}
+.evban .when{color:#ffc27a;font-family:"Jua",sans-serif}
+.evban b{display:block;margin:4px 0 6px;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(20px,5.2vw,25px)}
+.evban .go{display:inline-block;margin-top:6px;background:var(--orange);color:#fff;border-radius:999px;padding:7px 18px;font-family:"Jua",sans-serif;font-size:15.5px}
+
 /* 히어로 */
 .hero{padding:54px 0 0;text-align:center}
 .tag{display:inline-block;background:#fff;border:1.5px solid var(--orange);color:var(--orange-d);
@@ -285,6 +294,24 @@ footer a:hover{text-decoration:underline}
 <!-- 히어로 -->
 <section class="hero">
   <div class="wrap">
+    <a class="evban" id="evban" href="./dec/" hidden>
+      <span class="when">12/9(수) ~ 12/16(수) 신청 이벤트</span>
+      <b>2027년 1월 한 달치,<br>미리 무료로 드려요</b>
+      <span>신청하면 바로 메일로 보내 드려요</span>
+      <span class="go">1월분 무료 신청하기 →</span>
+    </a>
+    <script>
+    /* 기간은 `dec/index.html` 의 OPEN·CLOSE 와 같아야 한다. 시험은 `?preview=1` */
+    (function(){
+      var OPEN  = Date.parse('2026-12-09T00:00:00+09:00');
+      var CLOSE = Date.parse('2026-12-17T00:00:00+09:00');
+      var q = new URLSearchParams(location.search), now = Date.now();
+      if (q.get('preview') !== '1' && (now < OPEN || now >= CLOSE)) return;
+      var el = document.getElementById('evban'), from = q.get('from');
+      if (['talk','cafe','blog','ig','dang','visit','pdf'].indexOf(from) >= 0) el.href = './dec/?from=' + from;
+      el.hidden = false;
+    })();
+    </script>
     <span class="tag">7세 – 초등 4학년</span>
     <h1>하루 <em>10분</em>,<br>종이 한 장이면 됩니다</h1>
     <p class="lead">오늘의 뉴스 한 장에 낱말·사자성어·한자까지.<br>
