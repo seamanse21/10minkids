@@ -308,7 +308,7 @@ footer a:hover{text-decoration:underline}
       var q = new URLSearchParams(location.search), now = Date.now();
       if (q.get('preview') !== '1' && (now < OPEN || now >= CLOSE)) return;
       var el = document.getElementById('evban'), from = q.get('from');
-      if (['talk','cafe','blog','ig','dang','visit','pdf'].indexOf(from) >= 0) el.href = './dec/?from=' + from;
+      if (['talk','cafe','blog','ig','dang','visit','pdf','th'].indexOf(from) >= 0) el.href = './dec/?from=' + from;
       el.hidden = false;
     })();
     </script>
