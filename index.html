@@ -666,7 +666,9 @@ footer a:hover{text-decoration:underline}
     var body = new URLSearchParams();
     body.set('email', v);
     body.set('ad', (ad && ad.checked) ? '1' : '0');
-    body.set('src', '랜딩');
+    /* 어느 길로 왔는지 — `?from=th`(스레드) 처럼 정해 둔 값만 `랜딩:th` 로 남긴다. 목록은 `dec/` 와 같다 */
+    var from = new URLSearchParams(location.search).get('from');
+    body.set('src', ['talk','cafe','blog','ig','dang','visit','pdf','th'].indexOf(from) >= 0 ? '랜딩:' + from : '랜딩');
 
     function go(){ location.href = './thanks/'; }
 
